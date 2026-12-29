@@ -116,7 +116,7 @@ const bukaBrg=i=>{const p=P[i];pil={p,v:p.v.length>1?null:p.v[0],w:'',z:'',j:1};
 const uz=(v,w)=>v.zw?v.zw[v.w.indexOf(w)]:v.z;
 const deret=(j,n,L,a)=>`<fieldset><legend>${j}</legend><div class="pil">${L.map((x,i)=>`<button type="button" data-${n}="${i}" aria-pressed="${a(x)}">${es(x.l??x)}${x.b?'<small>belum ada foto</small>':''}</button>`).join('')}</div></fieldset>`;
 // nama tombol pilihan kalau 1 barang punya beberapa kode: ukuran kalau beda semua, selain itu warna (+ ukuran)
-const label=(p,x)=>x.n?x.k+' · '+x.n.replace('Staub ',''):new Set(p.v.map(v=>v.u)).size===p.v.length&&x.u?x.u:[x.i,x.i&&x.u==='One size'?'':x.u].filter(Boolean).join(', ')||x.k;
+const label=(p,x)=>x.lb||(x.n?x.k+' · '+x.n.replace('Staub ',''):new Set(p.v.map(v=>v.u)).size===p.v.length&&x.u?x.u:[x.i,x.i&&x.u==='One size'?'':x.u].filter(Boolean).join(', ')||x.k);
 // foto tambahan: v.fl = daftar foto, v.fg = nomor paketnya
 const galeri=v=>v.fl&&[v,...v.fl.map((f,i)=>({f,g:v.fg?.[i]}))];
 const isiGal=v=>{const L=galeri(v),d=$('dGal');if(pil.gk!==v.k){pil.gk=v.k;d.hidden=!L;d.innerHTML=L?L.map((x,i)=>`<button type="button" data-n="${i}" aria-label="Foto ${i+1}">${foto(x,'')}</button>`).join(''):''}[...d.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===(pil.gi||0)))};
@@ -133,12 +133,12 @@ const isiKrj=()=>{const n=krj.reduce((a,b)=>a+b.j,0);simpan('lmv-krj',krj);$('bJ
 $('kat').onclick=e=>{const b=e.target.closest('button');if(!b)return;kat=b.dataset.k;for(const x of $('kat').children)x.setAttribute('aria-pressed',x===b);ulang()};
 $('cari').oninput=()=>{if(kat===OBAT){kat='';kategori()}ulang()};$('toko').onchange=$('urut').onchange=ulang;$('lagi').onclick=()=>{tampil+=PER;gambar()};
 $('rak').onclick=$('susun').onclick=e=>{const b=e.target.closest('[data-p]');if(b)bukaBrg(+b.dataset.p)};
-$('dPil').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,v=pil.v||pil.p.v[0];if(d.v){pil.v=pil.p.v[d.v];pil.w=pil.z='';pil.j=1}if(d.w){pil.w=v.w[d.w];if(v.zw&&!uz(v,pil.w).includes(pil.z))pil.z=''}if(d.z)pil.z=uz(v,pil.w)[d.z];$('dSalah').textContent='';isiBrg()};
+$('dPil').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,v=pil.v||pil.p.v[0];if(d.v){pil.v=pil.p.v[d.v];pil.w=pil.z='';pil.j=1;pil.gi=0}if(d.w){pil.w=v.w[d.w];if(v.zw&&!uz(v,pil.w).includes(pil.z))pil.z=''}if(d.z)pil.z=uz(v,pil.w)[d.z];$('dSalah').textContent='';isiBrg()};
 $('dGal').onclick=e=>{const b=e.target.closest('button');if(b){pil.gi=+b.dataset.n;isiBrg()}};
 $('dFoto').onclick=e=>{const d=$('dFoto'),z=d.querySelector('.zoom');if(!z)return;const m=d.querySelector('img'),r=m.getBoundingClientRect(),b=d.classList.toggle('besar');z.textContent=b?'Kecilkan foto':'Perbesar foto';if(b&&e.target===m){d.scrollLeft=(e.clientX-r.left)/r.width*d.scrollWidth-d.clientWidth/2;d.scrollTop=(e.clientY-r.top)/r.height*d.scrollHeight-d.clientHeight/2}};
 $('kurang').onclick=()=>{pil.j=Math.max(1,pil.j-1);isiBrg()};
 $('tambah').onclick=()=>{const v=pil.v||pil.p.v[0];if(pil.v&&v.q&&pil.j+adaQ(v.k)>=v.q)return $('dSalah').textContent=`Maksimal ${v.q} pcs untuk barang ini.`;pil.j=Math.min(99,pil.j+1);isiBrg()};
-$('masuk').onclick=()=>{const {v,w,z,j}=pil,s=!v?'Pilih pilihannya dulu.':v.w&&!w?'Pilih warna atau varian dulu.':(v.z||v.zw)&&!z?'Pilih ukuran dulu.':v.uk&&!z?'Isi ukuran dulu.':v.q&&j+adaQ(v.k)>v.q?`Maksimal ${v.q} pcs untuk barang ini.`:'';if(s)return $('dSalah').textContent=s;
+$('masuk').onclick=()=>{const {v,w,z,j}=pil,s=!v?'Pilih pilihannya dulu.':v.w&&!w?'Pilih warna atau varian dulu.':(v.z||v.zw)&&!z?'Pilih ukuran dulu.':v.uk&&!z?'Isi ukuran dulu.':v.uk&&/US/.test(v.uk)&&!/\d/.test(z)?'Isi ukurannya pakai angka, contoh: US 7,5.':v.q&&j+adaQ(v.k)>v.q?`Maksimal ${v.q} pcs untuk barang ini.`:'';if(s)return $('dSalah').textContent=s;
  const a=krj.find(b=>b.k===v.k&&b.w===w&&b.z===z);a?a.j+=j:krj.push({k:v.k,w,z,j});isiKrj();$('dBrg').close()};
 $('kIsi').onclick=e=>{const d=e.target.dataset;if(d.tb){const b=krj[d.tb],q=V[b.k].v.q;if(!q||adaQ(b.k)<q)b.j++}else if(d.kr){if(--krj[d.kr].j<1)krj.splice(d.kr,1)}else return;isiKrj()};
 $('buka').onclick=()=>{$('kSalah').textContent='';$('salin').textContent='Salin daftar pesanan';$('salinRek').textContent='Salin';$('dKrj').showModal()};
@@ -178,6 +178,6 @@ for(const d of document.querySelectorAll('dialog'))d.onclick=e=>{if(e.target===d
 fetch('produk.json').then(r=>r.json()).then(d=>{P=d;P.forEach((p,i)=>{p.i=i;p.x=[p.n,p.t,p.c,...p.v.map(v=>[v.k,v.n,...(v.w||[]),v.i].join(' '))].join(' ').toLowerCase();p.v.forEach(v=>V[v.k]={p,v})});
  $('toko').innerHTML='<option value="">Semua merek dan toko</option>'+[...new Set(P.map(p=>p.t))].sort((a,b)=>a.localeCompare(b)).map(t=>`<option>${es(t)}</option>`).join('');
  $('susun').innerHTML=SAMPUL.filter(k=>V[k]).map(k=>`<button data-p="${V[k].p.i}" aria-label="${es(V[k].p.n)}">${foto(fw(V[k].v,V[k].v.w?.[0]),'')}</button>`).join('');
- krj=ambil('lmv-krj',[]).filter(b=>V[b.k]&&!V[b.k].v.x);for(const i of DATA)try{$(i).value=sessionStorage.getItem('lmv-'+i)||''}catch{}kategori();gambar();isiKrj();barTerakhir()}).catch(()=>$('jml').textContent='Katalog gagal dimuat. Coba buka ulang halamannya.');
+ krj=ambil('lmv-krj',[]).filter(b=>V[b.k]&&!V[b.k].v.x);for(const b of krj)if(!b.w&&/^USTB6(35|47)$/.test(b.k))b.w=V[b.k].v.w[0]; /* keranjang dari sebelum 29 Des: waktu itu warnanya cuma satu */for(const i of DATA)try{$(i).value=sessionStorage.getItem('lmv-'+i)||''}catch{}kategori();gambar();isiKrj();barTerakhir()}).catch(()=>$('jml').textContent='Katalog gagal dimuat. Coba buka ulang halamannya.');
 }
 </script></body></html>
