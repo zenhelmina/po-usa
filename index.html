@@ -78,8 +78,8 @@ dialog::backdrop{background:rgb(18 28 40/.55)}
 <li><b>Pilih barang</b>Tentukan warna, ukuran, dan jumlah, lalu masukkan ke keranjang.</li>
 <li><b>Transfer sesuai total</b>Nomor rekening ada di keranjang. Total belum termasuk ongkir dalam Indonesia.</li>
 <li><b>Upload bukti bayar</b>Isi data penerima dan rekening pengirim, upload bukti transfer, lalu kirim. Nomor order langsung keluar dan bukti order dikirim ke email.</li>
-<li><b>Barang datang</b>Estimasi ready akhir Februari 2027. Ongkir dalam Indonesia ditagih setelah barang sampai.</li></ol></div></section>
-<footer><div class="isi"><p><b>Semua barang pre-order.</b> Pesanan tidak bisa dibatalkan.</p><p>Harga belum termasuk ongkir dalam Indonesia. Stok bisa berubah sewaktu-waktu.</p><p>Instagram <a href="https://instagram.com/lamevashoppa.id" target="_blank" rel="noopener">@lamevashoppa.id</a></p></div></footer>
+<li><b>Barang datang</b>Estimasi ready akhir Februari 2027. Barang READY STOCK sudah ada di Indonesia. Ongkir dalam Indonesia ditagih setelah barang sampai.</li></ol></div></section>
+<footer><div class="isi"><p><b>Semua barang pre-order, kecuali yang ditulis READY STOCK.</b> Pesanan tidak bisa dibatalkan.</p><p>Harga belum termasuk ongkir dalam Indonesia. Stok bisa berubah sewaktu-waktu.</p><p>Instagram <a href="https://instagram.com/lamevashoppa.id" target="_blank" rel="noopener">@lamevashoppa.id</a></p></div></footer>
 <div class="bar"><div class="isi" id="terakhir" hidden><small id="tId"></small><button id="tLihat">Lihat</button></div><div class="isi"><div><small id="bJml">Keranjang kosong</small><strong id="bTot">Rp0</strong></div><button class="utama" id="buka">Lihat keranjang</button></div></div>
 <dialog id="dBrg" aria-labelledby="dNama"><div class="kop"><h2 id="dNama"></h2><button data-tutup aria-label="Tutup">×</button></div><div class="dalam"><div id="dFoto"></div><div id="dGal" hidden></div><div id="dHrg"></div><div id="dPil" class="dalam" style="padding:0"></div>
 <div class="jum"><b>Jumlah</b><button id="kurang" aria-label="Kurangi">−</button><output id="dJum">1</output><button id="tambah" aria-label="Tambah">+</button></div><p class="salah" id="dSalah" role="alert"></p><button class="utama" id="masuk">Masukkan keranjang</button></div></dialog>
@@ -112,7 +112,7 @@ const gambar=()=>{const ob=kat===OBAT;$('obat').hidden=!ob;$('dua').hidden=$('la
  $('rak').innerHTML=L.slice(0,tampil).map(p=>`<button class="kartu" data-p="${p.i}"><div class="foto">${foto(p.f?p:p.v[0],p.n)}</div><span>${es(p.t)}${ada(p).every(v=>v.gs)&&!ada(p)[0].x?` · <b>Stok ${ada(p).some(v=>v.q!==ada(p)[0].q)?'terbatas':ada(p)[0].q+(p.v.length>1&&p.v[0].gs!==p.v[1].gs?' per pilihan':'')}</b>`:''}</span><b>${es(p.n)}</b><div class="hrg${p.v.every(v=>v.x)?' habis">SOLD OUT':'">'+(p.v.some(v=>v.h!==minH(p))?'Mulai ':'')+rp(minH(p))}</div></button>`).join('');
  $('lagi').hidden=L.length<=tampil;isiFoto()};
 const ulang=()=>{tampil=PER;gambar()};
-const kategori=()=>{const K=[...new Set(P.map(p=>p.c)),OBAT];$('kat').innerHTML=['',...K].map(k=>`<button data-k="${es(k)}" aria-pressed="${k===kat}">${es(k||'Semua')}</button>`).join('')};
+const kategori=()=>{const K=[...new Set([...P.slice(1),P[0]].map(p=>p.c)),OBAT];$('kat').innerHTML=['',...K].map(k=>`<button data-k="${es(k)}" aria-pressed="${k===kat}">${es(k||'Semua')}</button>`).join('')};
 const bukaBrg=i=>{const p=P[i];pil={p,v:p.v.length>1?null:p.v[0],w:'',z:'',j:1,r:[]};$('dNama').textContent=p.n;$('dSalah').textContent='';isiBrg();$('dBrg').showModal();$('dBrg').scrollTop=0};
 // barang yang ukurannya beda per warna punya zw (urut = v.w), selain itu z
 const uz=(v,w)=>v.zw?v.zw[v.w.indexOf(w)]:v.z;
