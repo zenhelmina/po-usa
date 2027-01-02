@@ -91,11 +91,11 @@ dialog::backdrop{background:rgb(18 28 40/.55)}
 <script>
 {
 const $=i=>document.getElementById(i),es=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),rp=n=>'Rp'+n.toLocaleString('id-ID');
-const ADMIN=['6281905170157','62817771134'],TUTUP=new Date('2027-01-02T23:59:59+07:00'),PER=24;
+const ADMIN=['6281905170157','62817771134'],TUTUP=null,PER=24;
 const KIRIM='https://script.google.com/macros/s/AKfycbzIx_D2LBv0jBBXRKr1ftzDtSaTfGbGucEwqLZEH0-AkawKpBODgyw0zn3WaEZK-WCh6A/exec'; // Apps Script penerima order
 const SAMPUL=['USKS617','USUL339','USKS602','USTG522','USRH52','USNF673'];
 let P=[],tampil=PER,kat='',krj=[],pil=null;const V={};
-const tutup=()=>new Date()>TUTUP;
+const tutup=()=>!!TUTUP&&new Date()>TUTUP; // null = PO tidak tutup sendiri
 const ambil=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},simpan=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 // foto: file biasa (img/…). Versi pratinjau memakai paket (v.g = nomor paket p<g>.json) supaya jumlah file sedikit.
 const paket={},muat=g=>paket[g]??=fetch('paket/p'+g+'.json').then(r=>r.json());
